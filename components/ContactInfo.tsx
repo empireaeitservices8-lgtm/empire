@@ -46,7 +46,7 @@ function Rule() {
 
 export const contactItems = [
   { icon: Phone, label: "Phone", value: "+91 9847980605", href: "tel:+919847980605" },
-  { icon: Mail, label: "Email", value: "info@empireae.xyz", href: "mailto:info@empireae.xyz" },
+  { icon: Mail, label: "Email", value: "info@empireae.com", href: "mailto:info@empireae.com" },
   { icon: Clock, label: "Response Time", value: "Within 24 hours", href: undefined as string | undefined },
 ];
 
