@@ -6,7 +6,7 @@ const WRAP = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
 const FOOTER_SERVICES: [string, string][] = [
   ["Graphic Designing", "/services/graphic-design"],
   ["Web Development", "/services/web-development"],
-  ["Mobile App Dev", "/services/mobile-app-development"],
+  ["Mobile App Development", "/services/mobile-app-development"],
   ["Hosting & Domain", "/services/hosting-deployment"],
   ["Digital Marketing", "/services/digital-marketing"],
   ["E-Commerce Application", "/services/e-commerce-application"],
@@ -95,9 +95,10 @@ export default function Footer() {
       >
         <div>
           <img
-            src="https://empireae.xyz/images/logo.png"
+            // src="https://empireae.xyz/images/logo.png"
+            src="/images/logo.png"
             alt="Empire AE"
-            className="mb-6 h-[56px] w-auto brightness-0 invert"
+            className="mb-6 h-[100px] w-auto brightness-0 invert"
           />
           <p className="max-w-[420px] text-[16px] leading-[1.7] text-white/80">
             A full-service digital solutions company dedicated to helping businesses build, grow, and strengthen their digital presence.
