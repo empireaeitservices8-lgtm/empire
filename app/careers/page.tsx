@@ -57,7 +57,7 @@ const OPENINGS: Opening[] = [
   // },
 ];
 
-const CONTACT_EMAIL = "info@empireae.xyz";
+const CONTACT_EMAIL = "info@empireae.com";
 
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1400&q=85";
@@ -759,7 +759,7 @@ export default function Careers() {
                 className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-6 py-3.5 font-medium text-white transition-all duration-300 hover:bg-[#7b7d7d] hover:text-black"
               >
                 <Mail size={18} />
-                info@empireae.xyz
+                info@empireae.com
                 <ArrowUpRight size={17} />
               </a>
             </div>
