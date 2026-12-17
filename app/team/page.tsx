@@ -44,6 +44,7 @@ const TEAM_MEMBERS: TeamMember[] = [
   { id: "bijin-mohan", name: "Bijin Mohan", role: "Business Development Manager", department: "Business", image: "/team/PHOTO-ONE/bijin.jpg" },
   { id: "sayooj-deepak", name: "Sayooj Deepak M", role: "Digital Marketing Manager", department: "Marketing", image: "/team/PHOTO-ONE/sayooj.png" },
   { id: "meera-m", name: "Meera M", role: "Sr. Graphic Designer", department: "Design",  image: "/team/PHOTO-ONE/meera.jpg"  },
+  { id: "sreelakshmi", name: "Sreelakshmi", role: "Project Manager", department: "Engineering",  image: "/team/PHOTO-ONE/sreelakshmi.jpeg" },
   { id: "shyamil-k-v", name: "Shyamil K V", role: "Accountant & Finance", department: "Operations",  image: "/team/PHOTO-ONE/shyamil.jpg" },
   { id: "nidheesh-krishna", name: "Nidheesh Krishna N", role: "Flutter Developer", department: "Engineering",  image: "/team/PHOTO-ONE/nidhesh.jpg"  },
   { id: "jaffar", name: "Jaffar", role: "Odoo Developer", department: "Engineering",  image: "/team/PHOTO-ONE/jaffar.jpg"  },
