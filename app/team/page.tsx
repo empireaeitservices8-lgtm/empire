@@ -1,14 +1,9 @@
 "use client";
 
-import React, {
-  memo,
-  useDeferredValue,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import React, { memo, useDeferredValue, useMemo, useState } from "react";
+import Image from "next/image";
 import { Search, UserX, X } from "lucide-react";
+import { TEAM_BLUR_DATA } from "./blurData";
 
 /* ========================================================================== */
 /* 1. TEAM MEMBERS DATA                                                       */
@@ -30,7 +25,7 @@ export type TeamMember = {
   name: string;
   role: string;
   department: Exclude<Department, "All">;
-  /** Image path or URL. Use p("02") for /team/photo-one/photos-02.jpg */
+  /** Image path under /public or full https:// URL */
   image: string;
 };
 
@@ -44,12 +39,6 @@ const DEPARTMENTS: Department[] = [
   "Content Creator",
   "QA",
 ];
-
-const CLOUDINARY_CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || "diy4ratd";
-// w_600 / c_limit: the browser downloads and decodes a small image instead of a huge original
-const CLOUDINARY_TEAM_BASE = `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/f_auto,q_auto,w_600,c_limit/empire-ae/team`;
-
-const p = (n: string) => `${CLOUDINARY_TEAM_BASE}/photos-${n}.jpg`;
 
 const TEAM_MEMBERS: TeamMember[] = [
   { id: "bijin-mohan", name: "Bijin Mohan", role: "Business Development Manager", department: "Business", image: "/team/PHOTO-ONE/bijin.jpg" },
@@ -65,9 +54,9 @@ const TEAM_MEMBERS: TeamMember[] = [
   { id: "alen-shaji", name: "Alen Shaji", role: "Operations Assistant", department: "Operations",  image: "/team/PHOTO-ONE/alan.jpg" },
   // BUSINESS
   { id: "gayathri-harsha", name: "Gayathri Harsha M", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/gayatri.jpg"  },
-  { id: "karishma-h-k", name: "Karishma H.K", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/karishma.jpg" },
+  { id: "", name: "Karishma H.K", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/karishmaa.jpg" },
   { id: "sayed-ali", name: "Sayed Ali", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/sayeed.jpg"  },
-  { id: "tony", name: "Tony", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/tony.jpg" },
+  { id: "tony", name: "Tony", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/tonny.jpg" },
   // DESIGN
   { id: "alpha-nelson", name: "Alpha Nelson", role: "Graphic Designer", department: "Design", image: "/team/PHOTO-ONE/alpha.jpg"  },
   { id: "arya-p-u", name: "Arya P U", role: "Graphic Designer", department: "Design",  image: "/team/PHOTO-ONE/arya.jpg"  },
@@ -78,14 +67,21 @@ const TEAM_MEMBERS: TeamMember[] = [
   { id: "sinan", name: "Sinan", role: "Odoo Developer", department: "Engineering",  image: "/team/PHOTO-ONE/sinan.jpg"  },
   // ENGINEERING
   { id: "sonamol-c-m", name: "Sonamol C M", role: "Backend Developer", department: "Engineering",  image: "/team/PHOTO-ONE/sona.jpg" },
-  { id: "jabzeena-m-a", name: "Jabzeena M A", role: "Python Developer", department: "Engineering",  image: "/team/PHOTO-ONE/jabzeena.jpg" },
+  { id: "afna", name: "Afna", role: "Python Developer", department: "Engineering", image: "/team/PHOTO-ONE/afna.jpeg" },
+  { id: "athulya", name: "Athulya", role: "Python Developer", department: "Engineering", image: "/team/PHOTO-ONE/athulya.jpeg" },
+  { id: "sana", name: "Sana", role: "Python Developer", department: "Engineering", image: "/team/PHOTO-ONE/sana.jpeg" },
+  // { id: "jabzeena-m-a", name: "Jabzeena M A", role: "Python Developer", department: "Engineering",  image: "/team/PHOTO-ONE/jabzeena.jpg" },
   { id: "jemson-jacob", name: "Jemson Jacob", role: "Flutter Developer", department: "Engineering",  image: "/team/PHOTO-ONE/jemson.jpg"  },
   { id: "nicy-K-kabir", name: "Nicy K kabir", role: "Flutter Developer", department: "Engineering", image:"/team/PHOTO-ONE/nicy.jpg" },
-  { id: "abin", name: "Abin CS", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/abin.png"  },
+  { id: "abin", name: "Abin CS", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/abinn.jpeg"  },
   { id: "rameesa", name: "Rameesa Bava", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/rameesa.png"  },
   { id: "teffin", name: "Teffin Bose", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/teffin.png"  },
   { id: "krishnendu", name: "Krishnendu Dinesh", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/krishnendu.png"  },
   { id: "athmaja", name: "Athmaja V", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/athmaja.png"  },
+
+ //ai
+ { id: "nashma", name: "Nashma", role: "AI Developer", department: "Engineering",  image: "/team/PHOTO-ONE/nashma.jpeg"  },
+ { id: "manas", name: "Manas", role: "AI Developer", department: "Engineering",  image: "/team/PHOTO-ONE/manas.jpeg"  },
   // MARKETING
   { id: "nandana", name: "Nandana KM", role: "Digital Marketing Executive", department: "Marketing",  image: "/team/PHOTO-ONE/nandana.jpg"  },
   { id: "arjun-shaji", name: "Arjun Shaji", role: "Digital Marketing Executive", department: "Marketing",  image: "/team/PHOTO-ONE/arjun.png"  },
@@ -94,104 +90,56 @@ const TEAM_MEMBERS: TeamMember[] = [
 
 
   // OPERATIONS
-  { id: "nahla-nasarin", name: "Nahla Nasarin K.N", role: "Operations Executive", department: "Operations", image: "/team/PHOTO-ONE/nahla.jpg"  },
-  { id: "j-mahadev", name: "J Mahadev", role: "Operations Executive", department: "Operations",  image: "/team/PHOTO-ONE/mahadev.jpg" },
+   { id: "anasree", name: "Anasree", role: "Operations Executive", department: "Operations", image: "/team/PHOTO-ONE/anasree.jpeg"  },
+  // { id: "nahla-nasarin", name: "Nahla Nasarin K.N", role: "Operations Executive", department: "Operations", image: "/team/PHOTO-ONE/nahla.jpg"  },
+  // { id: "j-mahadev", name: "J Mahadev", role: "Operations Executive", department: "Operations",  image: "/team/PHOTO-ONE/mahadev.jpg" },
   // QA
   { id: "raina-ranjan", name: "Raina Ranjan", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/raina.jpg"  },
   { id: "shilpa-p-r", name: "Shilpa P R", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/shilpa.jpg"  },
+   { id: "parvathy", name: "Parvathy", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/parvathy.jpeg"  },
 ];
 
-/* ========================================================================== */
-/* 2. CARD                                                                    */
-/* Smooth-scroll fixes:                                                       */
-/*  - content-visibility:auto  -> off-screen cards are not painted/laid out   */
-/*  - skeleton shimmer + fade-in -> no layout jump or blank flash on load     */
-/*  - GPU hints on the hover-zoom image                                       */
-/*  - First 8 load immediately, the rest lazily                               */
-/* ========================================================================== */
+const CARD_SIZES = "(max-width: 767px) 48vw, (max-width: 1023px) 32vw, 300px";
 
 const MemberCard = memo(function MemberCard({
   member,
-  eager,
+  index,
 }: {
   member: TeamMember;
-  eager: boolean;
+  index: number;
 }) {
-  const [src, setSrc] = useState(member.image);
   const [failed, setFailed] = useState(false);
-  const [loaded, setLoaded] = useState(false);
-  const imgRef = useRef<HTMLImageElement | null>(null);
 
-  // If the image was already cached/loaded before React attached onLoad
-  useEffect(() => {
-    const img = imgRef.current;
-    if (img && img.complete && img.naturalWidth > 0) {
-      setLoaded(true);
-    }
-  }, [src]);
-
-  const handleError = () => {
-    setLoaded(false);
-    // If Cloudinary URL failed, fall back to local file
-    if (src.includes("res.cloudinary.com")) {
-      const filename = src.split("/").pop();
-      if (filename) {
-        if (filename.toLowerCase().startsWith("soji")) {
-          setSrc("/team/pic/soji.PNG");
-          return;
-        }
-        if (filename.toLowerCase().startsWith("arjun")) {
-          setSrc("/team/pic/Arjun.jpeg");
-          return;
-        }
-        setSrc(`/team/PHOTO-ONE/${filename}`);
-        return;
-      }
-    }
-    if (src.includes("/team/PHOTO-ONE/")) {
-      setSrc(src.replace("/team/PHOTO-ONE/", "/team/photo-one/"));
-    } else if (src.includes("/team/photo-one/")) {
-      setSrc(src.replace("/team/photo-one/", "/team/PHOTO-ONE/"));
-    } else {
-      setFailed(true);
-    }
-  };
+  // Only prioritize the top 2 above-the-fold LCP candidates; load the rest of the first row eagerly,
+  // and let the browser natively pre-fetch below-the-fold images as the user scrolls toward them.
+  const isLcpPriority = index < 2;
+  const isAboveFold = index < 4;
+  const blurDataURL = TEAM_BLUR_DATA[member.image];
 
   return (
-    <article className="group [content-visibility:auto] [contain-intrinsic-size:auto_420px]">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] bg-[#1a1f29] [transform:translateZ(0)]">
+    <article className="group [contain:layout_style]">
+      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[28px] bg-[#1a1f29]">
         {failed ? (
           <div className="grid h-full w-full place-items-center text-5xl font-semibold text-white/25">
             {member.name.charAt(0)}
           </div>
         ) : (
-          <>
-            {/* Loading skeleton */}
-            {!loaded && (
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#1a1f29] via-[#232a36] to-[#1a1f29]"
-              />
-            )}
-
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              ref={imgRef}
-              src={src}
-              alt={member.name}
-              width={600}
-              height={800}
-              loading={eager ? "eager" : "lazy"}
-              fetchPriority={eager ? "high" : "auto"}
-              decoding="async"
-              draggable={false}
-              onLoad={() => setLoaded(true)}
-              onError={handleError}
-              className={`h-full w-full transform-gpu object-cover object-top will-change-transform transition-[transform,opacity] duration-500 ease-out group-hover:scale-105 ${
-                loaded ? "opacity-100" : "opacity-0"
-              }`}
-            />
-          </>
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            sizes={CARD_SIZES}
+            quality={80}
+            priority={isLcpPriority}
+            fetchPriority={isLcpPriority ? "high" : undefined}
+            loading={isLcpPriority ? undefined : isAboveFold ? "eager" : "lazy"}
+            placeholder={blurDataURL ? "blur" : "empty"}
+            blurDataURL={blurDataURL}
+            decoding="async"
+            draggable={false}
+            onError={() => setFailed(true)}
+            className="object-cover object-top transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transition-none"
+          />
         )}
 
         {/* Department (Engineering, Design...) over the image, top right */}
@@ -330,7 +278,7 @@ export default function TeamPage() {
         {filteredMembers.length > 0 ? (
           <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
             {filteredMembers.map((member, i) => (
-              <MemberCard key={member.id} member={member} eager={i < 8} />
+              <MemberCard key={member.id} member={member} index={i} />
             ))}
           </div>
         ) : (

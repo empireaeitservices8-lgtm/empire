@@ -10,7 +10,6 @@ const FOOTER_SERVICES: [string, string][] = [
   ["Hosting & Domain", "/services/hosting-deployment"],
   ["Digital Marketing", "/services/digital-marketing"],
   ["E-Commerce Application", "/services/e-commerce-application"],
-  ["Sales", "/services/sales"],
   ["SEO", "/services/seo"],
 ];
 

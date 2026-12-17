@@ -58,7 +58,6 @@ const SERVICES: Service[] = [
   ], href: "/services/hosting-deployment", bg: "#EFD5D3", fg: "#000000", accent: "#d8554f", image: "/images/services/hosting-deployment.png" },
   { slug: "digital-marketing", title: "Digital Marketing", description: "We boost visibility and attract customers through result-driven digital strategies.", tags: ["SEO", "Social Media", "Content Marketing"], href: "/services/digital-marketing", bg: "#111a13", fg: "#d9f3de", accent: "#5fbf7a", image: "/images/services/digital-marketing.jpg" },
   { slug: "e-commerce-application", title: "E-Commerce Application", description: "We build seamless online stores that turn visitors into loyal customers.", tags: ["WooCommerce", "Payment Gateway", "Inventory Management"], href: "/services/e-commerce-application", bg: "#BFE3FA", fg: "#0a2540", accent: "#6cb8ee", image: "/images/services/ecommerce.jpg" },
-  { slug: "sales", title: "Sales", description: "We turn leads into long-term clients with a clear, consultative sales approach.", tags: ["Lead Generation", "Client Acquisition", "Business Development"], href: "/services/sales", bg: "#1a1411", fg: "#ffedd7", accent: "#e8a15a", image: "/images/services/sales.jpg" },
   { slug: "seo", title: "SEO", description: "We improve search rankings, increase organic traffic, and grow your online reach.", tags: ["On-Page SEO", "Off-Page SEO", "Keyword Optimization"], href: "/services/seo", bg: "#121414", fg: "#ffffff", accent: "#3dd6c6", image: "/images/services/seo.jpg" },
 ];
 
@@ -143,10 +142,21 @@ const css = (c: RGB) => `rgb(${Math.round(c[0])} ${Math.round(c[1])} ${Math.roun
 /** Reads the real background + text colour behind the header (centre of the screen, header midline). */
 function detectTone(header: HTMLElement | null): Tone | null {
   if (!header) return null;
-  const prev = header.style.pointerEvents;
-  header.style.pointerEvents = "none";
-  const hit = document.elementFromPoint(window.innerWidth / 2, 42);
-  header.style.pointerEvents = prev;
+  let hit: Element | null = null;
+  if (typeof document.elementsFromPoint === "function") {
+    const stack = document.elementsFromPoint(window.innerWidth / 2, 42);
+    for (let i = 0; i < stack.length; i++) {
+      if (!header.contains(stack[i])) {
+        hit = stack[i];
+        break;
+      }
+    }
+  } else {
+    const prev = header.style.pointerEvents;
+    header.style.pointerEvents = "none";
+    hit = document.elementFromPoint(window.innerWidth / 2, 42);
+    header.style.pointerEvents = prev;
+  }
   if (!hit || hit.closest("[data-nav-ignore]")) return null; // dropdown / search open: keep current colours
 
   const tagged = hit.closest<HTMLElement>("[data-nav-theme]");
@@ -272,14 +282,18 @@ function RollingTitle({ text }: { text: string }) {
   );
 }
 
-function Art({ s }: { s: Service }) {
+function Art({ s, loadImage }: { s: Service; loadImage: boolean }) {
   if (s.image) {
     return (
       <div
         role="img"
         aria-label={s.title}
         className="size-full bg-cover bg-center"
-        style={{ backgroundColor: s.bg, backgroundImage: `url(${s.image})` }}
+        style={
+          loadImage
+            ? { backgroundColor: s.bg, backgroundImage: `url(${s.image})` }
+            : { backgroundColor: s.bg }
+        }
       />
     );
   }
@@ -312,6 +326,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const [megaOpen, setMegaOpen] = useState(false);
+  const [megaLoaded, setMegaLoaded] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [mobSvc, setMobSvc] = useState(false);
@@ -320,6 +335,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
 
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const scrolledRef = useRef(false);
   const headerRef = useRef<HTMLElement>(null);
   const servicesBtn = useRef<HTMLButtonElement>(null);
   const burger = useRef<HTMLButtonElement>(null);
@@ -342,20 +358,55 @@ export default function Navbar() {
     let raf = 0;
     let loop = 0;
     let until = 0;
+    let lastToneAt = 0;
+    let settleTimer: ReturnType<typeof setTimeout> | undefined;
+    let lastBg = "";
+    let lastFg = "";
 
-    const apply = () => {
-      const t = detectTone(header);
-      if (t && header) {
+    // If the entire page declares a single fixed nav theme (e.g. /team), skip per-scroll hit-testing
+    const mainEl = document.querySelector("main[data-nav-theme]") as HTMLElement | null;
+    const hasNestedThemes = mainEl ? mainEl.querySelector("[data-nav-theme]") !== null : false;
+    const fixedTone: Tone | null =
+      mainEl && !hasNestedThemes
+        ? mainEl.dataset.navTheme === "light"
+          ? LIGHT
+          : DARK
+        : null;
+
+    const applyTone = (t: Tone | null) => {
+      if (!t || !header) return;
+      if (t.bg !== lastBg) {
+        lastBg = t.bg;
         header.style.setProperty("--nav-bg", t.bg);
+      }
+      if (t.fg !== lastFg) {
+        lastFg = t.fg;
         header.style.setProperty("--nav-fg", t.fg);
       }
     };
+
+    const apply = () => {
+      applyTone(fixedTone ?? detectTone(header));
+    };
+
     const schedule = () => {
-      if (!raf)
+      if (fixedTone) return;
+      const now = performance.now();
+      if (now - lastToneAt < 100) {
+        clearTimeout(settleTimer);
+        settleTimer = setTimeout(() => {
+          lastToneAt = performance.now();
+          apply();
+        }, 110);
+        return;
+      }
+      lastToneAt = now;
+      if (!raf) {
         raf = requestAnimationFrame(() => {
           raf = 0;
           apply();
         });
+      }
     };
     const frame = (now: number) => {
       apply();
@@ -363,26 +414,32 @@ export default function Navbar() {
     };
     // When a section's colour transitions (e.g. hovering a service card), sample every frame.
     const follow = (e: Event) => {
+      if (fixedTone) return;
       const t = e.target as Element | null;
       if (!(e as TransitionEvent).propertyName?.includes("color")) return;
-      if (t?.closest?.("header, [data-nav-ignore]")) return;
+      if (t?.closest?.("header, [data-nav-ignore], button, a, input")) return;
       until = performance.now() + 900;
       if (!loop) loop = requestAnimationFrame(frame);
     };
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+      const nextScrolled = window.scrollY > 20;
+      if (nextScrolled !== scrolledRef.current) {
+        scrolledRef.current = nextScrolled;
+        setScrolled(nextScrolled);
+      }
       schedule();
     };
 
     apply();
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", schedule);
+    window.addEventListener("resize", schedule, { passive: true });
     window.addEventListener("load", schedule);
     document.addEventListener("transitionrun", follow, true);
     return () => {
       cancelAnimationFrame(raf);
       cancelAnimationFrame(loop);
+      clearTimeout(settleTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("load", schedule);
@@ -412,10 +469,12 @@ export default function Navbar() {
 
   const toggleMega = () => {
     closeSearch();
+    setMegaLoaded(true);
     setMegaOpen((o) => !o);
   };
   const openMega = () => {
     closeSearch();
+    setMegaLoaded(true);
     setMegaOpen(true);
   };
   const toggleMenu = () => {
@@ -532,10 +591,10 @@ export default function Navbar() {
       <header
         ref={headerRef}
         className={[
-          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] [--nav-bg:rgb(5_6_11)] [--nav-fg:rgb(255_255_255)]",
+          "fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] [contain:layout_style] [--nav-bg:rgb(5_6_11)] [--nav-fg:rgb(255_255_255)]",
           "transition-[background-color,border-color] duration-300 ease-out",
           scrolled || megaOpen || searchOpen || menuOpen
-            ? "border-b border-[color-mix(in_srgb,var(--nav-fg)_12%,transparent)] bg-[color-mix(in_srgb,var(--nav-bg)_78%,transparent)] backdrop-blur-xl"
+            ? "border-b border-[color-mix(in_srgb,var(--nav-fg)_12%,transparent)] bg-[color-mix(in_srgb,var(--nav-bg)_84%,transparent)] backdrop-blur-md"
             : "border-b border-transparent",
         ].join(" ")}
       >
@@ -680,7 +739,7 @@ export default function Navbar() {
                     className={`group block rounded-[1.1rem] bg-[color-mix(in_srgb,currentColor_7%,transparent)] p-1.5 ring-1 ring-transparent outline-none transition-[background-color,color,transform,box-shadow,opacity] duration-500 ${EASE} hover:scale-[1.02] hover:bg-[var(--c-bg)] hover:text-[color:var(--c-fg)] hover:shadow-[0_30px_60px_-24px_rgba(0,0,0,0.55)] hover:ring-[color-mix(in_srgb,var(--c-fg)_22%,transparent)] focus-visible:bg-[var(--c-bg)] focus-visible:text-[color:var(--c-fg)] focus-visible:ring-[color-mix(in_srgb,var(--c-fg)_40%,transparent)]`}
                   >
                     <div className="aspect-[5/2] overflow-hidden rounded-[0.7rem]">
-                      <Art s={s} />
+                      <Art s={s} loadImage={megaLoaded} />
                     </div>
                     <div className="px-2 pb-1 pt-2.5">
                       <p className="text-[0.7rem] leading-snug opacity-70">{s.tags.join(" • ")}</p>

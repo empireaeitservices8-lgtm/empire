@@ -119,18 +119,6 @@ export const SERVICES: Service[] = [
     media: { type: "image", src: "/images/services/ecommerce.jpg", alt: "E-Commerce Application" },
   },
   {
-    slug: "sales",
-    title: "Sales",
-    description: "We turn leads into long-term clients with a clear, consultative sales approach.",
-    tags: ["Lead Generation", "Client Acquisition", "Business Development"],
-    href: "/services",
-    bg: "#1a1411",
-    fg: "#ffedd7",
-    accent: "#e8a15a",
-    shadow: 0.9,
-    media: { type: "image", src: "/images/services/sales.jpg", alt: "Sales" },
-  },
-  {
     slug: "seo",
     title: "SEO",
     description: "We improve search rankings, increase organic traffic, and grow your online reach.",

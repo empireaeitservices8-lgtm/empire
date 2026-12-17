@@ -152,24 +152,6 @@ export const SERVICES: ServiceDetail[] = [
     ],
   },
   {
-    slug: "sales",
-    title: "Sales",
-    description: "We turn leads into long-term clients with a clear, consultative sales approach.",
-    tags: ["Lead Generation", "Client Acquisition", "Business Development"],
-    bg: "#1a1411",
-    fg: "#ffedd7",
-    accent: "#e8a15a",
-    image: "/images/services/sales.jpg",
-    overview:
-      "We listen first, then recommend what actually fits your needs. Our consultative approach builds trust and turns first conversations into lasting working relationships.",
-    highlights: [
-      { title: "Lead Generation", text: "Finding and reaching businesses that are a good fit for your offering." },
-      { title: "Client Acquisition", text: "Guiding interested prospects from first contact through to a signed project." },
-      { title: "Business Development", text: "Building partnerships and new opportunities for steady, long-term growth." },
-      { title: "Consultative Approach", text: "Honest advice based on your goals, not a one-size-fits-all pitch." },
-    ],
-  },
-  {
     slug: "seo",
     title: "SEO",
     description: "We improve search rankings, increase organic traffic, and grow your online reach.",
