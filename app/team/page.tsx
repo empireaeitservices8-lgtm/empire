@@ -82,12 +82,12 @@ const TEAM_MEMBERS: TeamMember[] = [
   { id: "abin", name: "Abin CS", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/abinn.jpeg"  },
   { id: "rameesa", name: "Rameesa Bava", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/rameesa.png"  },
   { id: "teffin", name: "Teffin Bose", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/teffin.png"  },
-  { id: "krishnendu", name: "Krishnendu Dinesh", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/krishnendu.png"  },
+  { id: "krishnendu", name: "Krishnendu P Dinesh", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/krishnendu.png"  },
   { id: "athmaja", name: "Athmaja V", role: "Software Developer", department: "Engineering",  image: "/team/PHOTO-ONE/athmaja.png"  },
 
  //ai
  { id: "nashma", name: "Nashma", role: "AI Developer", department: "Engineering",  image: "/team/PHOTO-ONE/nashma.jpeg"  },
- { id: "manas", name: "Manaf", role: "AI Developer", department: "Engineering",  image: "/team/PHOTO-ONE/manas.jpeg"  },
+ { id: "manas", name: "Maanaf", role: "AI Developer", department: "Engineering",  image: "/team/PHOTO-ONE/manas.jpeg"  },
   // MARKETING
   { id: "nandana", name: "Nandana KM", role: "Digital Marketing Executive", department: "Marketing",  image: "/team/PHOTO-ONE/nandana.jpg"  },
   { id: "arjun-shaji", name: "Arjun Shaji", role: "Digital Marketing Executive", department: "Marketing",  image: "/team/PHOTO-ONE/arjun.png"  },
