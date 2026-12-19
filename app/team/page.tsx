@@ -61,7 +61,7 @@ const TEAM_MEMBERS: TeamMember[] = [
  
   { id: "akash", name: "Akash P", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/akash.jpeg" },
   { id: "arjun", name: "Arjun Vinod S", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/arjun.jpeg" },
-   { id: "adithya", name: "Adithya Murali", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/adithya.jpeg" },
+  
   // { id: "tony", name: "Tony", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/tonny.jpg" },
   // DESIGN
   { id: "alpha-nelson", name: "Alpha Nelson", role: "Graphic Designer", department: "Design", image: "/team/PHOTO-ONE/alpha.jpg"  },
