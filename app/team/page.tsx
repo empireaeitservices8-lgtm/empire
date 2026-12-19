@@ -57,6 +57,11 @@ const TEAM_MEMBERS: TeamMember[] = [
   { id: "gayathri-harsha", name: "Gayathri Harsha M", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/gayatri.jpg"  },
   // { id: "", name: "Karishma H.K", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/karishmaa.jpg" },
   { id: "sayed-ali", name: "Sayed Ali", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/sayeed.jpg"  },
+  { id: "arun", name: "Arun Mathew", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/arun.jpeg" },
+ 
+  { id: "akash", name: "Akash P", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/akash.jpeg" },
+  { id: "arjun", name: "Arjun Vinod S", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/arjun.jpeg" },
+   { id: "adithya", name: "Adithya Murali", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/adithya.jpeg" },
   // { id: "tony", name: "Tony", role: "Business Development Executive", department: "Business",  image: "/team/PHOTO-ONE/tonny.jpg" },
   // DESIGN
   { id: "alpha-nelson", name: "Alpha Nelson", role: "Graphic Designer", department: "Design", image: "/team/PHOTO-ONE/alpha.jpg"  },
@@ -97,7 +102,8 @@ const TEAM_MEMBERS: TeamMember[] = [
   // QA
   { id: "raina-ranjan", name: "Raina Ranjan", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/raina.jpg"  },
   { id: "shilpa-p-r", name: "Shilpa P R", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/shilpa.jpg"  },
-   { id: "parvathy", name: "Parvathy", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/parvathy.jpeg"  },
+  { id: "parvathy", name: "Parvathy", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/parvathy.jpeg"  },
+  { id: "vismaya", name: "Vismaya", role: "Software QA Tester", department: "QA", image: "/team/PHOTO-ONE/vismaya.jpeg"  },
 ];
 
 const CARD_SIZES = "(max-width: 767px) 48vw, (max-width: 1023px) 32vw, 300px";
